@@ -57,7 +57,8 @@ create table data
 ```
 
 # Bluetooth Receiver (Raspberry Pi)
-Run `receiver/index.js` as root (root needed for bluetooth access) and add the location ID as the argument:
+Supply the environment variables needed for [`node-postgres`](https://node-postgres.com/features/connecting) and run `receiver/index.js` as root (root needed for bluetooth access) then add the location ID as the argument:
 ```sh
 sudo node index.js 0
 ```
+An `.env` file may be used also for environment variables.
