@@ -1,4 +1,4 @@
-Here is a rough guide on how to set this up *(note that this was made in 32 hours so please use this only for non-production use)*. Google Cloud is used for the backend. Terraform is also used to easily deploy.
+Here is a rough guide on how to set this up *(note that BusyMap was made in 32 hours so please use this only for non-production use)*. Google Cloud is used for the backend. Terraform is also used to easily deploy.
 
 Start by first [downloading the latest source code](https://github.com/kyleawayan/busymap/archive/refs/heads/main.zip).
 
