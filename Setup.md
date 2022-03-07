@@ -1,7 +1,9 @@
-This is a work in progress page. Google Cloud is used for the backend. Terraform is also used to easily deploy.
+Here is a rough guide on how to set this up *(note that this was made in 32 hours so please use this only for non-production use)*. Google Cloud is used for the backend. Terraform is also used to easily deploy.
+
+Start by first [downloading the latest source code](https://github.com/kyleawayan/busymap/archive/refs/heads/main.zip).
 
 # Backend Steps
-1. Fill terraform/bm.tfvars with this template:
+1. Create and fill terraform/bm.tfvars with this template:
 
 ```
 project_id = ""
@@ -13,11 +15,13 @@ bucket_location = ""
 cors_origins = [""]
 ```
 2. Run `terraform apply --var-file "bm.tfvars"`.
-3. Create a DZI of your school's map. A tile size of 512 is recommended and no overlapping is allowed.
+3. Create a DZI image of your school's map. A tile size of 512 is recommended and no overlapping is allowed.
 4. Upload the DZI to the bucket.
+5. Change the link [here](https://github.com/kyleawayan/busymap/blob/4596f1679142a107ccfb5fb6dd6897e6dd3652ee/apps/web/pages/ucmerced.js#L14-L16) to point to your DZI file.
 
 # PostgreSQL Configuration
-1. Create tables:
+1. Connect to your PostgreSQL instance created with Terraform.
+2. Create tables:
 ```sql
 create table buildings
 (
@@ -55,6 +59,7 @@ create table data
 	location_id int not null
 );
 ```
+You will have to create entries manually for the `buildings` and `locations` tables. The `data` table will be filled in by the Bluetooth Receiver.
 
 # Bluetooth Receiver (Raspberry Pi)
 Supply the environment variables needed for [`node-postgres`](https://node-postgres.com/features/connecting) and run `receiver/index.js` as root (root needed for bluetooth access) then add the location ID as the argument:
